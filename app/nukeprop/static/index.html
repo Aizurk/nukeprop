@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NukeProp</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b1020;
+        --panel: #121936;
+        --panel-2: #1a244d;
+        --text: #e7ecff;
+        --muted: #9ca8d8;
+        --accent: #7aa2ff;
+        --good: #2ecc71;
+        --warn: #f5c451;
+        --bad: #ff6b6b;
+        --border: #27315f;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, Arial, sans-serif;
+        background: linear-gradient(180deg, #0b1020 0%, #101735 100%);
+        color: var(--text);
+      }
+      .wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+      .hero,
+      .panel {
+        background: rgba(18, 25, 54, 0.95);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      }
+      .hero {
+        display: grid;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+      .hero-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      h1,
+      h2 {
+        margin: 0;
+      }
+      .sub {
+        color: var(--muted);
+        margin-top: 6px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 12px;
+      }
+      .stat {
+        padding: 14px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--panel-2);
+      }
+      .label {
+        color: var(--muted);
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .value {
+        margin-top: 8px;
+        font-size: 18px;
+        font-weight: 700;
+      }
+      button {
+        background: var(--accent);
+        border: 0;
+        color: white;
+        padding: 14px 22px;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+      .btn-secondary {
+        background: transparent;
+        border: 1px solid var(--border);
+      }
+      .btn-warn {
+        background: #7a5121;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 20px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 12px 10px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+      th {
+        color: var(--muted);
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 700;
+        border: 1px solid var(--border);
+        background: var(--panel-2);
+      }
+      .ok { color: var(--good); }
+      .warn { color: var(--warn); }
+      .bad { color: var(--bad); }
+      .muted { color: var(--muted); }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      .log-list {
+        display: grid;
+        gap: 10px;
+        max-height: 620px;
+        overflow: auto;
+      }
+      .log-item {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px;
+        background: var(--panel-2);
+      }
+      .log-time {
+        color: var(--muted);
+        font-size: 12px;
+        margin-bottom: 6px;
+      }
+      a {
+        color: var(--accent);
+      }
+      @media (max-width: 900px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <section class="hero">
+        <div class="hero-top">
+          <div>
+            <h1>NukeProp</h1>
+            <div class="sub">One-click live watcher for Messi 2+ at 70 cents and every other player 1+ at 55 cents.</div>
+          </div>
+          <div class="hero-actions">
+            <button id="activateBtn">Activate</button>
+            <button id="deactivateBtn" class="btn-secondary" type="button">Deactivate</button>
+            <button id="safeModeBtn" class="btn-warn" type="button">Turn Safe Mode Off</button>
+          </div>
+        </div>
+        <div id="topStatus" class="badge muted">Loading state...</div>
+        <div class="row">
+          <div class="stat">
+            <div class="label">Event</div>
+            <div id="eventTitle" class="value">Not activated</div>
+          </div>
+          <div class="stat">
+            <div class="label">Live Score</div>
+            <div id="scoreValue" class="value">No live score yet</div>
+          </div>
+          <div class="stat">
+            <div class="label">Credentials</div>
+            <div id="credentialsValue" class="value">Checking...</div>
+          </div>
+          <div class="stat">
+            <div class="label">Order Rules</div>
+            <div id="rulesValue" class="value">Messi 70¢ · others 55¢ · $55 max</div>
+          </div>
+          <div class="stat">
+            <div class="label">Safety</div>
+            <div id="safetyValue" class="value">Safe mode OFF</div>
+          </div>
+        </div>
+        <div class="sub">
+          Target:
+          <a id="eventUrl" href="#" target="_blank" rel="noreferrer">configured Kalshi event</a>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="panel">
+          <h2>Player Watch List</h2>
+          <div class="sub" id="watchSubtitle">Waiting for activation.</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Player</th>
+                <th>Status</th>
+                <th>Detail</th>
+                <th>Ask</th>
+              </tr>
+            </thead>
+            <tbody id="watchBody">
+              <tr>
+                <td colspan="4" class="muted">No markets loaded yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel">
+          <h2>Activity</h2>
+          <div class="sub">Latest activation, block, and order events.</div>
+          <div id="logList" class="log-list">
+            <div class="log-item muted">No activity yet.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

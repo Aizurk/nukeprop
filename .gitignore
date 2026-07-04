@@ -1,0 +1,8 @@
+.env
+*.pem
+*.key
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.kalshi_trader/
